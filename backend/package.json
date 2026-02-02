@@ -7,6 +7,7 @@
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
+    "db:seed": "ts-node prisma/seeds.ts",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
@@ -15,6 +16,7 @@
     "test:integration": "cross-env NODE_ENV=test jest --runInBand --testPathPattern=src/tests/integration"
   },
   "dependencies": {
+    "@faker-js/faker": "^10.2.0",
     "@prisma/client": "^5.0.0",
     "bcryptjs": "^3.0.3",
     "dotenv": "^16.0.0",
