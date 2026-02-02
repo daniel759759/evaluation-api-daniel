@@ -37,5 +37,19 @@ services:
       - ./backend/package.json:/usr/src/app/package.json
     command: sh -c "npx prisma migrate dev --name init && npm run dev"
 
+  db-seed:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: candidate_seed
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    command: sh -c "npx prisma generate && npm run db:seed"
+    profiles:
+      - seed
+
 volumes:
   db_data:

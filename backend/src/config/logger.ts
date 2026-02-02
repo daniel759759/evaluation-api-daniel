@@ -1,5 +1,15 @@
-/* super minimal logger abstraction for now */
+import pino from "pino";
+
+const pinoInstance = pino({
+  level: process.env.LOG_LEVEL || "info",
+  transport: process.env.NODE_ENV !== "production" 
+    ? { target: "pino-pretty", options: { colorize: true } } 
+    : undefined,
+});
+
 export const logger = {
-  info: console.log.bind(console, "[INFO]"),
-  error: console.error.bind(console, "[ERROR]"),
+  info: pinoInstance.info.bind(pinoInstance),
+  error: pinoInstance.error.bind(pinoInstance),
+  warn: pinoInstance.warn.bind(pinoInstance),
+  debug: pinoInstance.debug.bind(pinoInstance),
 };
