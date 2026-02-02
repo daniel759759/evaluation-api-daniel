@@ -5,8 +5,8 @@ import { prisma } from "../../db/prismaClient";
 import { env } from "../../config/env";
 import type { RegisterBody, LoginBody } from "./auth.validation";
 import type { AuthTokenPayload, AuthTokens, AuthUser } from "./auth.types";
+import { SALT_ROUNDS } from "../../utils/constants";
 
-const SALT_ROUNDS = 10;
 
 function signToken(payload: AuthTokenPayload): AuthTokens {
   const options: SignOptions = {
