@@ -36,6 +36,23 @@ export const swaggerSpec = {
           updatedAt: { type: "string", format: "date-time" },
         },
       },
+      UserSettings: {
+        type: "object",
+        properties: {
+          id: { type: "string", example: "set_123..." },
+          theme: { type: "string", enum: ["light", "dark"], example: "light" },
+          notificationsEnabled: { type: "boolean", example: true },
+          userId: { type: "string", example: "ckv123..." },
+          updatedAt: { type: "string", format: "date-time" },
+        },
+      },
+      UserSettingsResponse: {
+        type: "object",
+        properties: {
+          success: { type: "boolean", example: true },
+          data: { $ref: "#/components/schemas/UserSettings" },
+        },
+      },
       PaginatedUsersResponse: {
         type: "object",
         properties: {
@@ -171,6 +188,67 @@ export const swaggerSpec = {
               },
             },
           },
+        },
+      },
+    },
+    "/users/{id}/settings": {
+      get: {
+        tags: ["Settings"],
+        summary: "Get user settings",
+        description: "Returns settings for a specific user. If settings don't exist, they are created with default values. Only accessible by the owner or an ADMIN.",
+        parameters: [
+          {
+            in: "path",
+            name: "id",
+            required: true,
+            schema: { type: "string" },
+            description: "The ID of the user whose settings to retrieve",
+          },
+        ],
+        responses: {
+          200: {
+            description: "Settings retrieved",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/UserSettingsResponse" } } },
+          },
+          403: {
+            description: "Forbidden - Not Admin or Owner",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/ErrorResponse" } } },
+          },
+        },
+      },
+      put: {
+        tags: ["Settings"],
+        summary: "Update user settings",
+        description: "Updates settings for a specific user. Only accessible by the owner or an ADMIN.",
+        parameters: [
+          {
+            in: "path",
+            name: "id",
+            required: true,
+            schema: { type: "string" },
+          },
+        ],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  theme: { type: "string", enum: ["light", "dark"] },
+                  notificationsEnabled: { type: "boolean" },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          200: {
+            description: "Settings updated",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/UserSettingsResponse" } } },
+          },
+          400: { description: "Validation Error" },
+          403: { description: "Forbidden" },
         },
       },
     },

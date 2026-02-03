@@ -20,7 +20,20 @@ model User {
   firstName    String?
   lastName     String?
   role         Role     @default(USER)
+  settings     UserSettings?
 
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+model UserSettings {
+  id          String @id @default(cuid())
+  theme       String @default("light")
+  notificationsEnabled Boolean  @default(true)
+  
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  updatedAt           DateTime @updatedAt
+
 }
